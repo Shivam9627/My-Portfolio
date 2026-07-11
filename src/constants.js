@@ -45,6 +45,7 @@ import askKrishnaLogo from "./assets/work_logo/ask-krishna-new.png";
 import fitnessLogo from "./assets/work_logo/fitness-tracker-new.png";
 import novaLogo from "./assets/work_logo/nova-nector-new.png";
 import travelLogo from "./assets/work_logo/travel-website-new.png";
+import groweasyLogo from "./assets/work_logo/groweasy-new.svg";
 
 export const SkillsInfo = [
   {
@@ -179,6 +180,16 @@ export const projects = [
   },
   {
     id: 5,
+    title: "GrowEasy AI CSV Importer",
+    description:
+      "GrowEasy is an AI-powered CSV importer that maps arbitrary lead data into CRM fields with Gemini AI, drag-and-drop uploads, virtualized previews, and export-ready results.",
+    image: groweasyLogo,
+    tags: ["Next.js", "React", "Tailwind CSS", "Node.js", "Express", "MongoDB", "AI"],
+    github: "https://github.com/Shivam9627/GrowEasy",
+    webapp: "https://grow-easy-frontend-azure.vercel.app/",
+  },
+  {
+    id: 6,
     title: "Travel Website",
     description:
       "Travel Website is a destination landing page with vivid travel visuals, itinerary highlights, and a modern layout designed to inspire exploration. It is built for fast loading and seamless navigation across desktop and mobile.",
