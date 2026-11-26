@@ -1,198 +1,163 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import Tilt from "react-parallax-tilt";
+import { FaArrowRight, FaGithub, FaLinkedin, FaRegEnvelope } from "react-icons/fa";
 
 const Contact = () => {
   const form = useRef();
-  const [isSent, setIsSent] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  const sendEmail = (e) => {
-    e.preventDefault();
-    setIsLoading(true);
+  const sendEmail = async (event) => {
+    event.preventDefault();
 
-    emailjs
-      .sendForm(
-        "service_5pk72fp",  // Replace with your EmailJS Service ID
-        "template_8uijq1q",  // Replace with your EmailJS Template ID
+    const { VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY } =
+      import.meta.env;
+    if (!VITE_EMAILJS_SERVICE_ID || !VITE_EMAILJS_TEMPLATE_ID || !VITE_EMAILJS_PUBLIC_KEY) {
+      toast.error("Email service is not configured. Please email me directly instead.");
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      await emailjs.sendForm(
+        VITE_EMAILJS_SERVICE_ID,
+        VITE_EMAILJS_TEMPLATE_ID,
         form.current,
-        "A970p1d4bQAkcKKPS"  // Replace with your EmailJS Public Key
-      )
-      .then(
-        () => {
-          setIsSent(true);
-          setIsLoading(false);
-          form.current.reset(); // Reset form fields after sending
-          toast.success("Message sent successfully! 🚀", {
-            position: "top-right",
-            autoClose: 3000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "dark",
-          });
-        },
-        (error) => {
-          setIsLoading(false);
-          console.error("Error sending message:", error);
-          toast.error("Failed to send message. Please try again.", {
-            position: "top-right",
-            autoClose: 3000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "dark",
-          });
-        }
+        { publicKey: VITE_EMAILJS_PUBLIC_KEY }
       );
+      form.current.reset();
+      toast.success("Message sent successfully!", { theme: "dark" });
+    } catch (error) {
+      console.error("Error sending message:", error);
+      toast.error("Failed to send your message. Please try again or email me directly.", {
+        theme: "dark",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
-    <section
-      id="contact"
-      className="flex flex-col items-center justify-center py-16 sm:py-20 md:py-24 lg:py-32 px-[12vw] md:px-[7vw] lg:px-[20vw] relative"
-    >
-      {/* Toast Container */}
+    <section id="contact" className="site-container site-section">
       <ToastContainer />
-
-      {/* Section Title */}
-      <div className="text-center mb-8 sm:mb-10 md:mb-16 max-w-3xl px-2">
-        <p className="text-xs sm:text-sm uppercase tracking-[0.35em] text-purple-300 mb-2 sm:mb-3 md:mb-4 font-semibold">
-          Get In Touch
-        </p>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3 sm:mb-4">LET'S CONNECT</h2>
-        <div className="w-24 sm:w-28 md:w-32 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto mb-4 sm:mb-5 md:mb-6"></div>
-        <p className="text-gray-400 text-sm sm:text-base md:text-lg leading-relaxed">
-          Have a project in mind or want to discuss opportunities? I'd love to hear from you. 
-          Send me a message and let's create something amazing together! 💡
+      <div className="section-heading">
+        <p className="section-kicker">05 / Your turn</p>
+        <h2 className="section-title">Have something in mind? Let&apos;s make it happen.</h2>
+        <p className="section-description">
+          Tell me a little about what you are working on. I&apos;ll get back to you as soon as I can.
         </p>
       </div>
 
-      {/* Contact Form */}
-      <Tilt
-        className="w-full max-w-2xl px-2 sm:px-4"
-        tiltMaxAngleX={10}
-        tiltMaxAngleY={10}
-        perspective={1000}
-        scale={1.02}
-        transitionSpeed={600}
-      >
-        <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900/60 to-slate-950/60 backdrop-blur-xl p-5 sm:p-8 md:p-10 lg:p-12 shadow-[0_0_60px_0px_rgba(124,58,237,0.2)]">
-          <form ref={form} onSubmit={sendEmail} className="space-y-4 sm:space-y-5 md:space-y-6">
-            {/* Email Input */}
-            <div className="group">
-              <label className="block text-xs sm:text-sm font-semibold text-gray-300 mb-1.5 sm:mb-2">Email</label>
-              <input
-                type="email"
-                name="user_email"
-                placeholder="your.email@example.com"
-                required
-                className="w-full px-3 sm:px-4 md:px-5 py-2 sm:py-2.5 md:py-3 rounded-lg sm:rounded-xl text-sm bg-white/5 border border-white/10 text-white placeholder-gray-500 
-                transition-all duration-300 hover:border-purple-500/40 focus:outline-none focus:border-purple-500 focus:bg-white/10
-                focus:shadow-[0_0_20px_rgba(124,58,237,0.3)]"
-              />
-            </div>
+      <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:gap-6">
+        <aside className="premium-card flex flex-col justify-between p-6 sm:p-8">
+          <div>
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#c3f56b]/20 bg-[#c3f56b]/[0.07] text-xl text-[#c3f56b]">
+              <FaRegEnvelope />
+            </span>
+            <h3 className="mt-6 font-['Space_Grotesk'] text-2xl font-semibold tracking-tight text-white">
+              Let&apos;s start a conversation.
+            </h3>
+            <p className="mt-3 text-sm leading-7 text-[#92988e]">
+              Have a project, opportunity, or just want to say hello? My inbox is always open.
+            </p>
+            <a
+              href="mailto:shivamchamoli03@gmail.com"
+              className="mt-6 inline-flex max-w-full items-center gap-2 break-all text-sm font-medium text-[#c3f56b] transition hover:text-[#d3ff83]"
+            >
+              shivamchamoli03@gmail.com <FaArrowRight className="shrink-0 text-xs" />
+            </a>
+          </div>
 
-            {/* Name Input */}
-            <div className="group">
-              <label className="block text-xs sm:text-sm font-semibold text-gray-300 mb-1.5 sm:mb-2">Full Name</label>
+          <div className="mt-10 border-t border-white/[0.08] pt-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#747c70]">
+              Elsewhere on the internet
+            </p>
+            <div className="mt-4 flex gap-3">
+              <a
+                href="https://github.com/Shivam9627"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="quiet-button !min-h-10 !px-3 !py-2 !text-xs"
+              >
+                <FaGithub /> GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/shivam-chamoli-405883303"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="quiet-button !min-h-10 !px-3 !py-2 !text-xs"
+              >
+                <FaLinkedin /> LinkedIn
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <div className="premium-card p-5 sm:p-7 md:p-8">
+          <form ref={form} onSubmit={sendEmail} className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="contact-name" className="mb-2 block text-xs font-medium text-[#c3c8bd]">
+                Your name
+              </label>
               <input
+                id="contact-name"
                 type="text"
                 name="user_name"
-                placeholder="John Doe"
+                placeholder="Jane Smith"
                 required
-                className="w-full px-3 sm:px-4 md:px-5 py-2 sm:py-2.5 md:py-3 rounded-lg sm:rounded-xl text-sm bg-white/5 border border-white/10 text-white placeholder-gray-500 
-                transition-all duration-300 hover:border-purple-500/40 focus:outline-none focus:border-purple-500 focus:bg-white/10
-                focus:shadow-[0_0_20px_rgba(124,58,237,0.3)]"
+                autoComplete="name"
+                className="w-full rounded-lg border border-white/10 bg-black/20 px-4 py-3 text-sm text-white placeholder:text-[#666e63] transition focus:border-[#c3f56b] focus:outline-none"
               />
             </div>
-
-            {/* Subject Input */}
-            <div className="group">
-              <label className="block text-xs sm:text-sm font-semibold text-gray-300 mb-1.5 sm:mb-2">Subject</label>
+            <div>
+              <label htmlFor="contact-email" className="mb-2 block text-xs font-medium text-[#c3c8bd]">
+                Email address
+              </label>
               <input
+                id="contact-email"
+                type="email"
+                name="user_email"
+                placeholder="jane@example.com"
+                required
+                autoComplete="email"
+                className="w-full rounded-lg border border-white/10 bg-black/20 px-4 py-3 text-sm text-white placeholder:text-[#666e63] transition focus:border-[#c3f56b] focus:outline-none"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="contact-subject" className="mb-2 block text-xs font-medium text-[#c3c8bd]">
+                What&apos;s this about?
+              </label>
+              <input
+                id="contact-subject"
                 type="text"
                 name="subject"
-                placeholder="Let's build something great"
+                placeholder="A project, opportunity, or just a hello"
                 required
-                className="w-full px-3 sm:px-4 md:px-5 py-2 sm:py-2.5 md:py-3 rounded-lg sm:rounded-xl text-sm bg-white/5 border border-white/10 text-white placeholder-gray-500 
-                transition-all duration-300 hover:border-purple-500/40 focus:outline-none focus:border-purple-500 focus:bg-white/10
-                focus:shadow-[0_0_20px_rgba(124,58,237,0.3)]"
+                className="w-full rounded-lg border border-white/10 bg-black/20 px-4 py-3 text-sm text-white placeholder:text-[#666e63] transition focus:border-[#c3f56b] focus:outline-none"
               />
             </div>
-
-            {/* Message Textarea */}
-            <div className="group">
-              <label className="block text-xs sm:text-sm font-semibold text-gray-300 mb-1.5 sm:mb-2">Message</label>
+            <div className="sm:col-span-2">
+              <label htmlFor="contact-message" className="mb-2 block text-xs font-medium text-[#c3c8bd]">
+                Your message
+              </label>
               <textarea
+                id="contact-message"
                 name="message"
-                placeholder="Tell me about your project, ideas, or just say hello!"
+                placeholder="Tell me a little about it..."
                 rows="5"
                 required
-                className="w-full px-3 sm:px-4 md:px-5 py-2 sm:py-2.5 md:py-3 rounded-lg sm:rounded-xl text-sm bg-white/5 border border-white/10 text-white placeholder-gray-500 
-                transition-all duration-300 hover:border-purple-500/40 focus:outline-none focus:border-purple-500 focus:bg-white/10
-                focus:shadow-[0_0_20px_rgba(124,58,237,0.3)] resize-none"
+                className="w-full resize-y rounded-lg border border-white/10 bg-black/20 px-4 py-3 text-sm leading-6 text-white placeholder:text-[#666e63] transition focus:border-[#c3f56b] focus:outline-none"
               />
             </div>
-
-            {/* Send Button */}
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 
-              disabled:from-purple-800 disabled:to-blue-800 disabled:cursor-not-allowed
-              py-2.5 sm:py-3 md:py-3 px-4 sm:px-5 md:px-6 text-xs sm:text-sm font-semibold rounded-lg sm:rounded-xl transition-all duration-300
-              shadow-[0_0_30px_rgba(124,58,237,0.3)] hover:shadow-[0_0_40px_rgba(124,58,237,0.5)]
-              flex items-center justify-center gap-2"
-            >
-              {isLoading ? (
-                <>
-                  <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
-                  Sending...
-                </>
-              ) : (
-                <>
-                  Send Message
-                  <span>✨</span>
-                </>
-              )}
-            </button>
+            <div className="sm:col-span-2">
+              <button type="submit" disabled={isLoading} className="accent-button w-full disabled:cursor-wait disabled:opacity-60 sm:w-auto">
+                {isLoading ? "Sending..." : "Send message"}
+                {!isLoading && <FaArrowRight aria-hidden="true" />}
+              </button>
+            </div>
           </form>
         </div>
-      </Tilt>
-
-      {/* Contact Info Cards */}
-      <div className="mt-12 sm:mt-16 md:mt-20 w-full grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 md:gap-6 px-2">
-        <a href="https://github.com/Shivam9627" target="_blank" rel="noopener noreferrer" 
-          className="group text-center p-4 sm:p-5 md:p-6 rounded-lg sm:rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 
-          transition-all duration-300 hover:border-purple-500/40 hover:shadow-[0_0_20px_rgba(124,58,237,0.2)]">
-          <div className="text-2xl sm:text-3xl md:text-4xl mb-2 sm:mb-3">💻</div>
-          <h4 className="text-base sm:text-lg font-semibold text-white mb-0.5 sm:mb-1">GitHub</h4>
-          <p className="text-xs sm:text-sm text-gray-400">Check out my projects</p>
-        </a>
-        
-        <a href="https://www.linkedin.com/in/shivam-chamoli-405883303" target="_blank" rel="noopener noreferrer"
-          className="group text-center p-4 sm:p-5 md:p-6 rounded-lg sm:rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 
-          transition-all duration-300 hover:border-blue-500/40 hover:shadow-[0_0_20px_rgba(59,130,246,0.2)]">
-          <div className="text-2xl sm:text-3xl md:text-4xl mb-2 sm:mb-3">💼</div>
-          <h4 className="text-base sm:text-lg font-semibold text-white mb-0.5 sm:mb-1">LinkedIn</h4>
-          <p className="text-xs sm:text-sm text-gray-400">Connect with me</p>
-        </a>
-
-        <a href="mailto:shivamchamoli09@gmail.com"
-          className="group text-center p-4 sm:p-5 md:p-6 rounded-lg sm:rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 
-          transition-all duration-300 hover:border-pink-500/40 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)]">
-          <div className="text-2xl sm:text-3xl md:text-4xl mb-2 sm:mb-3">📧</div>
-          <h4 className="text-base sm:text-lg font-semibold text-white mb-0.5 sm:mb-1">Email</h4>
-          <p className="text-xs sm:text-sm text-gray-400">Send me a direct email</p>
-        </a>
       </div>
     </section>
   );

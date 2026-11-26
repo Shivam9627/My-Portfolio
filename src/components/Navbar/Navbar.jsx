@@ -1,169 +1,138 @@
- import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import leetcodeLogo from "../../assets/work_logo/leetcode.png";
 
+const menuItems = [
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "work", label: "Projects" },
+  { id: "education", label: "Education" },
+];
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Detect scroll and change navbar background
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Smooth scroll function
   const handleMenuItemClick = (sectionId) => {
-    setActiveSection(sectionId);
     setIsOpen(false);
-
-    const section = document.getElementById(sectionId);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-    }
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const menuItems = [
-    { id: "about", label: "About" },
-    { id: "skills", label: "Skills" },
-    // { id: "experience", label: "Experience" },
-    { id: "work", label: "Projects" },
-    { id: "education", label: "Education" },
+  const socialLinks = [
+    { href: "https://github.com/Shivam9627", label: "GitHub", icon: <FaGithub /> },
+    {
+      href: "https://www.linkedin.com/in/shivam-chamoli-405883303",
+      label: "LinkedIn",
+      icon: <FaLinkedin />,
+    },
+    {
+      href: "https://leetcode.com/u/Shivam_Chamoli/",
+      label: "LeetCode",
+      icon: <img src={leetcodeLogo} alt="" className="h-4 w-4 object-contain" />,
+    },
   ];
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition duration-300 px-[7vw] md:px-[7vw] lg:px-[20vw] ${
-        isScrolled ? "bg-[#050414] bg-opacity-50 backdrop-blur-md shadow-md" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 px-4 transition-all duration-300 sm:px-6 ${
+        isScrolled ? "py-3" : "py-4 sm:py-5"
       }`}
+      aria-label="Main navigation"
     >
-      <div className="text-white py-5 flex justify-between items-center">
-        {/* Logo */}
-        <div className="text-lg font-semibold cursor-pointer">
-          <span className="text-[#8245ec]">&lt;</span>
-          <span className="text-white">Shivam</span>
-          <span className="text-[#8245ec]">/</span>
-          <span className="text-white">Chamoli</span>
-          <span className="text-[#8245ec]">&gt;</span>
-        </div>
+      <div
+        className={`site-container flex min-h-14 items-center justify-between rounded-2xl border px-4 sm:px-5 ${
+          isScrolled
+            ? "border-white/10 bg-[#0d100e]/90 shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-2xl"
+            : "border-white/[0.07] bg-[#0d100e]/65 backdrop-blur-xl"
+        }`}
+      >
+        <button
+          onClick={() => handleMenuItemClick("about")}
+          className="group flex items-center gap-2 text-sm font-semibold text-[#f3f4ef] sm:text-base"
+          aria-label="Go to home"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#c3f56b] font-['Space_Grotesk'] text-sm font-bold text-[#10130d]">
+            S
+          </span>
+          <span>Shivam<span className="text-[#c3f56b]">.</span></span>
+        </button>
 
-        {/* Desktop Menu */}
-        <ul className="hidden md:flex space-x-8 text-gray-300">
+        <ul className="hidden items-center gap-1 md:flex">
           {menuItems.map((item) => (
-            <li
-              key={item.id}
-              className={`cursor-pointer hover:text-[#8245ec] ${
-                activeSection === item.id ? "text-[#8245ec]" : ""
-              }`}
-            >
-              <button onClick={() => handleMenuItemClick(item.id)}>
+            <li key={item.id}>
+              <button
+                onClick={() => handleMenuItemClick(item.id)}
+                className="rounded-lg px-3 py-2 text-[0.8rem] font-medium text-[#a2a79d] transition hover:bg-white/[0.06] hover:text-white"
+              >
                 {item.label}
               </button>
             </li>
           ))}
         </ul>
 
-        {/* Social Icons */}
-        <div className="hidden md:flex items-center gap-4">
-          <a
-            href="https://github.com/Shivam9627"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-300 hover:text-[#8245ec]"
-          >
-            <FaGithub size={24} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/shivam-chamoli-405883303"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-300 hover:text-[#8245ec]"
-          >
-            <FaLinkedin size={24} />
-          </a>
-          <a
-            href="https://leetcode.com/u/Shivam_Chamoli/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-300 hover:text-[#8245ec]"
-          >
-            <img
-              src={leetcodeLogo}
-              alt="LeetCode"
-              className="h-6 w-6"
-            />
+        <div className="hidden items-center gap-3 md:flex">
+          <div className="mr-1 flex items-center gap-2 text-xs text-[#8d9388]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#c3f56b]" />
+            Available for work
+          </div>
+          <a href="#contact" className="accent-button !min-h-10 !rounded-lg !px-4 !py-2 !text-xs">
+            Let&apos;s talk
           </a>
         </div>
 
-        {/* Mobile Menu Icon */}
-        <div className="md:hidden">
-          {isOpen ? (
-            <FiX
-              className="text-3xl text-[#8245ec] cursor-pointer"
-              onClick={() => setIsOpen(false)}
-            />
-          ) : (
-            <FiMenu
-              className="text-3xl text-[#8245ec] cursor-pointer"
-              onClick={() => setIsOpen(true)}
-            />
-          )}
-        </div>
+        <button
+          type="button"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-xl text-[#e5e9df] md:hidden"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <FiX /> : <FiMenu />}
+        </button>
       </div>
 
-      {/* Mobile Menu Items */}
       {isOpen && (
-        <div className="absolute top-16 left-1/2 transform -translate-x-1/2 w-4/5 bg-[#050414] bg-opacity-50 backdrop-filter backdrop-blur-lg z-50 rounded-lg shadow-lg md:hidden">
-          <ul className="flex flex-col items-center space-y-4 py-4 text-gray-300">
-            {menuItems.map((item) => (
-              <li
-                key={item.id}
-                className={`cursor-pointer hover:text-white ${
-                  activeSection === item.id ? "text-[#8245ec]" : ""
-                }`}
-              >
-                <button onClick={() => handleMenuItemClick(item.id)}>
-                  {item.label}
+        <div className="site-container mt-2 rounded-2xl border border-white/10 bg-[#101310]/95 p-3 shadow-2xl backdrop-blur-2xl md:hidden">
+          <ul className="grid gap-1">
+            {menuItems.map((item, index) => (
+              <li key={item.id}>
+                <button
+                  onClick={() => handleMenuItemClick(item.id)}
+                  className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium text-[#c6cbc1] transition hover:bg-white/[0.05] hover:text-[#c3f56b]"
+                >
+                  <span>{item.label}</span>
+                  <span className="text-xs text-[#676e63]">0{index + 1}</span>
                 </button>
               </li>
             ))}
-            <div className="flex space-x-4">
-              <a
-                href="https://github.com/Shivam9627"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white"
-              >
-                <FaGithub size={24} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/shivam-chamoli-405883303"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white"
-              >
-                <FaLinkedin size={24} />
-              </a>
-              <a
-                href="https://leetcode.com/u/Shivam_Chamoli/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white"
-              >
-                <img
-                  src={leetcodeLogo}
-                  alt="LeetCode"
-                  className="h-6 w-6"
-                />
-              </a>
-            </div>
           </ul>
+          <div className="mt-2 flex items-center justify-between border-t border-white/10 px-3 pt-3">
+            <div className="flex gap-4">
+              {socialLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  className="text-lg text-[#9ba196] transition hover:text-[#c3f56b]"
+                >
+                  {item.icon}
+                </a>
+              ))}
+            </div>
+            <a href="#contact" onClick={() => setIsOpen(false)} className="text-xs font-semibold text-[#c3f56b]">
+              Get in touch →
+            </a>
+          </div>
         </div>
       )}
     </nav>

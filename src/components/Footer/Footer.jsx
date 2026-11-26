@@ -1,67 +1,61 @@
-import React from "react";
-import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram, FaYoutube } from "react-icons/fa";
+import { FaGithub, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
 
 const Footer = () => {
-  // Smooth scroll function
-  const handleScroll = (sectionId) => {
-    const section = document.getElementById(sectionId);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const links = [
+    { name: "About", id: "about" },
+    { name: "Skills", id: "skills" },
+    { name: "Experience", id: "experience" },
+    { name: "Projects", id: "work" },
+    { name: "Education", id: "education" },
+    { name: "Contact", id: "contact" },
+  ];
+
+  const socialLinks = [
+    { label: "GitHub", href: "https://github.com/Shivam9627", icon: <FaGithub /> },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/shivam-chamoli-405883303",
+      icon: <FaLinkedin />,
+    },
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/_shivam_chamoli/",
+      icon: <FaInstagram />,
+    },
+    { label: "YouTube", href: "https://www.youtube.com/@shivamchamoli2249", icon: <FaYoutube /> },
+  ];
 
   return (
-    <footer className="text-white py-8 px-[12vw] md:px-[7vw] lg:px-[20vw]">
-      <div className="container mx-auto text-center">
-        {/* Name / Logo */}
-        <h2 className="text-xl font-semibold text-purple-500">Shivam Chamoli</h2>
-
-        {/* Navigation Links - Responsive */}
-        <nav className="flex flex-wrap justify-center space-x-4 sm:space-x-6 mt-4">
-          {[
-            { name: "About", id: "about" },
-            { name: "Skills", id: "skills" },
-            // { name: "Experience", id: "experience" },
-            { name: "Projects", id: "projects" },
-            { name: "Education", id: "education" },
-          ].map((item, index) => (
-            <button
-              key={index}
-              onClick={() => handleScroll(item.id)}
-              className="hover:text-purple-500 text-sm sm:text-base my-1"
-            >
-              {item.name}
-            </button>
+    <footer className="site-container border-t border-white/[0.08] py-7 sm:py-9">
+      <div className="flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
+        <a href="#about" className="font-['Space_Grotesk'] text-base font-semibold text-[#f0f2eb]">
+          Shivam<span className="text-[#c3f56b]">.</span>
+        </a>
+        <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-4 gap-y-2 sm:gap-x-5">
+          {links.map((link) => (
+            <a key={link.id} href={`#${link.id}`} className="text-xs text-[#81887d] transition hover:text-[#c3f56b]">
+              {link.name}
+            </a>
           ))}
         </nav>
-
-        {/* Social Media Icons - Responsive */}
-        <div className="flex flex-wrap justify-center space-x-4 mt-6">
-          {[
-            { icon: <FaFacebook />, link: "https://www.facebook.com/profile.php?id=61559334567740" },
-            { icon: <FaTwitter />, link: "https://x.com/ShivamC71682594" },
-            { icon: <FaLinkedin />, link: "https://www.linkedin.com/in/shivam-chamoli-405883303" },
-            { icon: <FaInstagram />, link: "https://www.instagram.com/_shivam_chamoli/" },
-            { icon: <FaYoutube />, link: "https://www.youtube.com/@shivamchamoli2249" },
-            
-          ].map((item, index) => (
+        <div className="flex items-center gap-4">
+          {socialLinks.map((item) => (
             <a
-              key={index}
-              href={item.link}
+              key={item.label}
+              href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xl hover:text-purple-500 transition-transform transform hover:scale-110"
+              aria-label={item.label}
+              className="text-base text-[#81887d] transition hover:text-[#c3f56b]"
             >
               {item.icon}
             </a>
           ))}
         </div>
-
-        {/* Copyright Text */}
-        <p className="text-sm text-gray-400 mt-6">
-          © 2026 Shivam Chamoli. All rights reserved.
-        </p>
       </div>
+      <p className="mt-6 text-center text-[0.68rem] text-[#62695f] sm:mt-7">
+        © 2026 Shivam Chamoli. Designed and built with care.
+      </p>
     </footer>
   );
 };

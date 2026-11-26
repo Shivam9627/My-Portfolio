@@ -1,148 +1,129 @@
-import React from 'react';
-import ReactTypingEffect from 'react-typing-effect';
-import Tilt from 'react-parallax-tilt';
-import profileImage from '../../assets/Profile.jpg';
-import leetcodeLogo from '../../assets/work_logo/leetcode.png';
+import ReactTypingEffect from "react-typing-effect";
+import { FaArrowDown, FaArrowRight, FaGithub, FaLinkedin } from "react-icons/fa";
+import profileImage from "../../assets/Profile.jpg";
+import leetcodeLogo from "../../assets/work_logo/leetcode.png";
 
-const About = () => {
-  return (
-    <section
-      id="about"
-      className="py-4 sm:py-6 md:py-8 px-[7vw] md:px-[7vw] lg:px-[20vw] font-sans mt-12 sm:mt-16 md:mt-20 lg:mt-24 relative"
-    >
-      <div className="flex flex-col-reverse md:flex-row justify-between items-center gap-6 md:gap-10">
-        {/* Left Side */}
-        <div className="md:w-1/2 text-center md:text-left mt-6 sm:mt-8 md:mt-0">
-          {/* Greeting */}
-          <p className="text-xs sm:text-sm uppercase tracking-[0.35em] text-purple-300 mb-2 sm:mb-3 font-semibold">
-            Welcome to my portfolio
-          </p>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-1 sm:mb-2 leading-tight">
-            Hi, I'm
-          </h1>
-          {/* Name */}
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent mb-3 sm:mb-4 md:mb-5 leading-tight">
-            Shivam Chamoli
-          </h2>
-          {/* Skills Heading with Typing Effect */}
-          <h3 className="text-base sm:text-lg md:text-2xl lg:text-3xl font-semibold mb-4 sm:mb-5 md:mb-6 text-gray-300 leading-tight">
-            <span className="text-white">A </span>
-            <ReactTypingEffect
-              text={[
-                'Full-Stack Developer',
-                'Software Engineer',
-                'System Architect',
-                'Problem Solver',
-              ]}
-              speed={100}
-              eraseSpeed={50}
-              typingDelay={500}
-              eraseDelay={2000}
-              cursorRenderer={(cursor) => (
-                <span className="bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">{cursor}</span>
-              )}
-            />
-          </h3>
-          {/* About Me Paragraph */}
-          <p className="text-sm sm:text-base md:text-base lg:text-lg text-gray-400 mb-6 sm:mb-8 md:mb-10 mt-4 sm:mt-5 md:mt-6 leading-relaxed max-w-2xl">
-            I architect and build high-quality web applications using clean code, scalable architecture, 
-            and modern engineering practices. My work is centered around strong problem-solving, efficient 
-            backend systems, and intuitive frontend experiences that delight users.
-          </p>
+const About = () => (
+  <section id="about" className="site-container site-section">
+    <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 xl:gap-14">
+      <div className="reveal-up text-center lg:text-left">
+        <p className="eyebrow">Portfolio · 2026</p>
+        <h1 className="mt-6 font-['Space_Grotesk'] text-[clamp(3.2rem,7.2vw,6.2rem)] font-semibold leading-[0.93] tracking-[-0.075em] text-[#f3f4ef]">
+          Building
+          <br />
+          <span className="text-[#c3f56b]">digital</span> things
+          <br />
+          that matter.
+        </h1>
 
-          {/* Stats Cards */}
-          <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 md:gap-4 mb-6 sm:mb-8 md:mb-10">
-            <div className="group rounded-xl sm:rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-md p-3 sm:p-4 md:p-5 lg:p-6
-            hover:border-purple-500/40 transition-all duration-300 hover:shadow-[0_0_30px_rgba(124,58,237,0.2)]">
-              <p className="text-xs uppercase tracking-[0.2em] text-purple-300 mb-1 sm:mb-2 font-semibold leading-tight">
-                Problems Solved
-              </p>
-              <p className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-0.5 sm:mb-1 leading-tight">700+</p>
-              <p className="text-gray-500 text-xs sm:text-sm leading-tight break-words">LeetCode</p>
-            </div>
-            <div className="group rounded-xl sm:rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-md p-3 sm:p-4 md:p-5 lg:p-6
-            hover:border-purple-500/40 transition-all duration-300 hover:shadow-[0_0_30px_rgba(124,58,237,0.2)]">
-              <p className="text-xs uppercase tracking-[0.2em] text-purple-300 mb-1 sm:mb-2 font-semibold leading-tight">
-                Experience
-              </p>
-              <p className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-0.5 sm:mb-1 leading-tight">1+</p>
-              <p className="text-gray-500 text-xs sm:text-sm leading-tight">Years</p>
-            </div>
-            <div className="group rounded-xl sm:rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-md p-3 sm:p-4 md:p-5 lg:p-6
-            hover:border-purple-500/40 transition-all duration-300 hover:shadow-[0_0_30px_rgba(124,58,237,0.2)]">
-              <p className="text-xs uppercase tracking-[0.2em] text-purple-300 mb-1 sm:mb-2 font-semibold leading-tight">
-                Projects
-              </p>
-              <p className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-0.5 sm:mb-1 leading-tight">16+</p>
-              <p className="text-gray-500 text-xs sm:text-sm leading-tight break-words">Deployed & GitHub</p>
-            </div>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col gap-2 sm:gap-3 sm:flex-row sm:items-center flex-wrap">
-            <a
-              href="https://github.com/Shivam9627"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-lg sm:rounded-xl border border-purple-500/30 bg-gradient-to-r from-purple-600/20 to-blue-600/20 backdrop-blur-sm px-5 sm:px-6 md:px-8 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm font-semibold text-white transition duration-300 hover:border-purple-400 hover:from-purple-600/40 hover:to-blue-600/40 hover:shadow-[0_0_20px_rgba(124,58,237,0.3)]"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/shivam-chamoli-405883303"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-lg sm:rounded-xl border border-blue-500/30 bg-gradient-to-r from-blue-600/20 to-cyan-600/20 backdrop-blur-sm px-5 sm:px-6 md:px-8 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm font-semibold text-white transition duration-300 hover:border-blue-400 hover:from-blue-600/40 hover:to-cyan-600/40 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)]"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://leetcode.com/u/Shivam_Chamoli/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg sm:rounded-xl border border-yellow-500/30 bg-gradient-to-r from-yellow-600/20 to-orange-600/20 backdrop-blur-sm px-5 sm:px-6 md:px-8 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm font-semibold text-white transition duration-300 hover:border-yellow-400 hover:from-yellow-600/40 hover:to-orange-600/40 hover:shadow-[0_0_20px_rgba(217,119,6,0.3)]"
-            >
-              <img src={leetcodeLogo} alt="LeetCode" className="h-4 sm:h-5 w-4 sm:w-5" />
-              <span className="hidden sm:inline">LeetCode</span>
-              <span className="sm:hidden">700+</span>
-            </a>
-          </div>
+        <div className="mt-7 flex min-h-8 items-center justify-center gap-2 text-base font-medium text-[#c4c9bd] sm:text-lg lg:justify-start">
+          <span className="text-[#80877b]">I&apos;m</span>
+          <ReactTypingEffect
+            text={["Shivam Chamoli", "a Full-Stack Developer", "a Problem Solver"]}
+            speed={75}
+            eraseSpeed={40}
+            typingDelay={300}
+            eraseDelay={1700}
+            cursorRenderer={(cursor) => <span className="text-[#c3f56b]">{cursor}</span>}
+          />
         </div>
 
-        {/* Right Side - Profile Image */}
-        <div className="md:w-1/2 flex justify-center md:justify-end relative mt-6 sm:mt-8 md:mt-0">
-          <Tilt
-            className="relative w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 lg:w-96 lg:h-96"
-            tiltMaxAngleX={15}
-            tiltMaxAngleY={15}
-            perspective={1200}
-            scale={1.03}
-            transitionSpeed={800}
-          >
-            <div className="relative w-full h-full rounded-3xl overflow-hidden border border-purple-500/30 
-            shadow-[0_0_60px_0px_rgba(124,58,237,0.4)] group">
-              <img
-                src={profileImage}
-                alt="Shivam Chamoli"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
-            </div>
-          </Tilt>
+        <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#a2a79d] sm:text-base lg:mx-0">
+          I design and develop thoughtful web experiences, from polished interfaces
+          to reliable full-stack applications. I care about clean code, useful
+          details, and work that makes a difference.
+        </p>
 
-          {/* Info Card below image */}
-          <div className="absolute bottom-0 sm:-bottom-10 md:-bottom-12 left-1/2 hidden w-72 sm:w-80 -translate-x-1/2 rounded-xl sm:rounded-2xl border border-purple-500/20 
-          bg-gradient-to-br from-slate-950/95 to-slate-900/95 backdrop-blur-xl px-4 sm:px-5 md:px-6 py-3 sm:py-4 md:py-5 text-left 
-          shadow-[0_20px_60px_-20px_rgba(124,58,237,0.3)] md:block">
-            <p className="text-xs uppercase tracking-[0.3em] text-purple-400 font-semibold mb-2 sm:mb-3 leading-tight\">Full-Stack Engineer</p>
-            <p className="text-xs sm:text-sm text-gray-300 leading-5 sm:leading-6\">
-              Crafting elegant solutions with React, Node.js, and modern databases. Always learning, always building.
-            </p>
-          </div>
+        <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+          <a className="accent-button" href="#work">
+            Explore my work <FaArrowRight aria-hidden="true" />
+          </a>
+          <a className="quiet-button" href="#contact">
+            Let&apos;s talk
+          </a>
+        </div>
+
+        <div className="mt-9 flex items-center justify-center gap-5 lg:justify-start">
+          <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#777e73]">
+            Find me on
+          </span>
+          <a
+            href="https://github.com/Shivam9627"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="text-lg text-[#a2a79d] transition hover:text-[#c3f56b]"
+          >
+            <FaGithub />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/shivam-chamoli-405883303"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="text-lg text-[#a2a79d] transition hover:text-[#c3f56b]"
+          >
+            <FaLinkedin />
+          </a>
+          <a
+            href="https://leetcode.com/u/Shivam_Chamoli/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LeetCode"
+            className="flex h-5 w-5 items-center justify-center"
+          >
+            <img src={leetcodeLogo} alt="" className="h-full w-full object-contain" />
+          </a>
+        </div>
+
+        <div className="mt-11 grid grid-cols-3 border-t border-white/10 pt-6 text-left">
+          {[
+            { value: "700+", label: "Problems solved" },
+            { value: "2+", label: "Internships" },
+            { value: "16+", label: "Projects built" },
+          ].map((stat, index) => (
+            <div key={stat.label} className={index > 0 ? "border-l border-white/10 pl-4 sm:pl-6" : ""}>
+              <p className="font-['Space_Grotesk'] text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-[0.65rem] font-medium uppercase tracking-[0.09em] text-[#858b81] sm:text-xs">
+                {stat.label}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
-    </section>
-  );
-};
+
+      <div className="reveal-up mx-auto w-full max-w-[500px]">
+        <div className="relative mx-auto aspect-[0.82] max-w-[460px] rounded-[2rem] border border-white/10 bg-[#151915] p-3 shadow-[0_30px_100px_rgba(0,0,0,0.5)] sm:rounded-[2.4rem] sm:p-4">
+          <div className="absolute -left-4 top-12 z-10 rounded-xl border border-white/10 bg-[#101310]/90 px-4 py-3 shadow-xl backdrop-blur-xl sm:-left-12">
+            <span className="flex items-center gap-2 text-xs font-medium text-[#dfe5d6] sm:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#c3f56b] shadow-[0_0_12px_#c3f56b]" />
+              Open to opportunities
+            </span>
+          </div>
+          <img
+            src={profileImage}
+            alt="Shivam Chamoli"
+            className="h-full w-full rounded-[1.5rem] object-cover object-center grayscale-[15%] transition duration-700 hover:grayscale-0 sm:rounded-[1.9rem]"
+          />
+          <div className="absolute inset-x-3 bottom-3 rounded-b-[1.35rem] bg-gradient-to-t from-black/85 via-black/25 to-transparent px-5 pb-5 pt-20 sm:inset-x-4 sm:bottom-4 sm:rounded-b-[1.75rem] sm:px-6 sm:pb-6">
+            <p className="font-['Space_Grotesk'] text-lg font-semibold text-white sm:text-xl">
+              Shivam Chamoli
+            </p>
+            <p className="mt-1 text-sm text-white/65">Full-Stack Developer · India</p>
+          </div>
+          <a
+            href="#skills"
+            className="absolute -bottom-5 right-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#c3f56b]/30 bg-[#c3f56b] text-[#10130d] shadow-[0_8px_30px_rgba(195,245,107,0.2)] transition hover:rotate-45"
+            aria-label="Scroll to skills"
+          >
+            <FaArrowDown />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+);
 
 export default About;

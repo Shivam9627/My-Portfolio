@@ -25,13 +25,27 @@
 npm install
 ```
 
-### 2. Run the App
+### 2. Configure the contact form
+
+The contact form uses EmailJS so SMTP credentials stay out of the browser bundle.
+Copy `.env.example` to `.env.local` and add your EmailJS service ID, template ID,
+and public key. Configure the EmailJS service to use the SMTP account for
+`shivamchamoli03@gmail.com` (for Gmail, use an app password, not your account
+password). Set the template recipient to `shivamchamoli03@gmail.com`, its reply-to
+to `{{user_email}}`, and use the form fields `user_name`, `user_email`, `subject`,
+and `message`. Add the same `VITE_EMAILJS_*` variables to your deployment's
+environment settings and rebuild the site.
+
+Never commit `.env.local` or an SMTP password.
+
+### 3. Run the App
 
 ```bash
-npm start
+npm run dev
 ```
 
-### 3. Build for Production
+
+### 4. Build for Production
 
 ```bash
 npm run build

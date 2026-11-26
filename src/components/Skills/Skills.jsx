@@ -1,79 +1,62 @@
-// src/components/Skills/Skills.jsx
-import React from "react";
 import { SkillsInfo } from "../../constants";
-import Tilt from "react-parallax-tilt";
 
 const Skills = () => (
-  <section
-    id="skills"
-    className="py-16 sm:py-20 md:py-24 lg:py-32 px-[12vw] md:px-[7vw] lg:px-[20vw] font-sans bg-skills-gradient clip-path-custom relative"
-  >
-    {/* Section Title */}
-    <div className="text-center mb-10 sm:mb-12 md:mb-16">
-      <p className="text-xs sm:text-sm uppercase tracking-[0.35em] text-purple-300 mb-2 sm:mb-3 md:mb-4 font-semibold">
-        Technical Expertise
-      </p>
-      <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3 sm:mb-4">SKILLS & TECH STACK</h2>
-      <div className="w-24 sm:w-28 md:w-32 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto mb-4 sm:mb-5 md:mb-6"></div>
-      <p className="text-gray-400 text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed px-2">
-        A comprehensive collection of technologies and frameworks I've mastered through building scalable, 
-        production-ready applications with modern engineering practices.
+  <section id="skills" className="site-container site-section">
+    <div className="section-heading">
+      <p className="section-kicker">01 / What I work with</p>
+      <h2 className="section-title">Tools for turning ideas into reality.</h2>
+      <p className="section-description">
+        A practical toolkit spanning user interfaces, back-end systems, and the
+        tools that bring products to life.
       </p>
     </div>
 
-    {/* Skill Categories */}
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8 py-4 sm:py-6 md:py-8">
-      {SkillsInfo.map((category) => (
-        <Tilt
+    <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+      {SkillsInfo.map((category, index) => (
+        <article
           key={category.title}
-          tiltMaxAngleX={15}
-          tiltMaxAngleY={15}
-          perspective={1000}
-          scale={1.02}
-          transitionSpeed={800}
+          className="premium-card group relative overflow-hidden p-5 sm:p-7"
         >
-          <div
-            className="relative group rounded-2xl sm:rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900/60 to-slate-950/60 backdrop-blur-xl p-5 sm:p-6 md:p-8 
-            hover:border-purple-500/40 transition-all duration-300 shadow-[0_0_30px_0px_rgba(124,58,237,0.2)]
-            hover:shadow-[0_0_40px_0px_rgba(124,58,237,0.4)]"
-          >
-            {/* Glow effect on hover */}
-            <div className="absolute inset-0 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-purple-500/0 to-blue-500/0 group-hover:from-purple-500/5 group-hover:to-blue-500/5 transition-all duration-300" />
-            
-            <div className="relative z-10">
-              <div className="flex items-center gap-2 sm:gap-3 mb-5 sm:mb-6 md:mb-8">
-                <div className="h-10 sm:h-12 w-10 sm:w-12 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center flex-shrink-0">
-                  <span className="text-white font-bold text-sm sm:text-base md:text-lg">
-                    {category.title.charAt(0)}
-                  </span>
-                </div>
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white leading-tight">
+          <div className="absolute right-0 top-0 h-28 w-28 rounded-full bg-[#c3f56b]/[0.035] blur-2xl transition duration-500 group-hover:bg-[#c3f56b]/[0.08]" />
+          <div className="relative">
+            <div className="mb-6 flex items-start justify-between gap-3">
+              <div>
+                <p className="mb-2 text-[0.65rem] font-semibold tracking-[0.16em] text-[#7b8376]">
+                  CATEGORY 0{index + 1}
+                </p>
+                <h3 className="font-['Space_Grotesk'] text-xl font-semibold tracking-tight text-[#f0f2eb] sm:text-2xl">
                   {category.title}
                 </h3>
               </div>
+              <span className="flex h-9 min-w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] px-2 text-xs font-medium text-[#a2a79d]">
+                {String(category.skills.length).padStart(2, "0")}
+              </span>
+            </div>
 
-              {/* Skill Items - Responsive Grid */}
-              <div className="grid grid-cols-2 gap-2 sm:gap-3">
-                {category.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="group/skill flex items-center justify-start gap-2 sm:gap-3 bg-white/5 border border-white/10 hover:border-purple-500/50 
-                    rounded-lg sm:rounded-xl py-2 sm:py-3 px-3 sm:px-4 transition-all duration-300 hover:bg-white/10 hover:shadow-lg hover:shadow-purple-500/20"
-                  >
+            <div className="flex flex-wrap gap-2">
+              {category.skills.map((skill) => (
+                <div
+                  key={skill.name}
+                  className="flex items-center gap-2 rounded-lg border border-white/[0.075] bg-black/20 px-3 py-2 transition hover:border-[#c3f56b]/25 hover:bg-[#c3f56b]/[0.045]"
+                >
+                  {skill.logo ? (
                     <img
                       src={skill.logo}
-                      alt={`${skill.name} logo`}
-                      className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 flex-shrink-0 group-hover/skill:scale-110 transition-transform duration-300"
+                      alt=""
+                      loading="lazy"
+                      className="h-4 w-4 object-contain sm:h-[18px] sm:w-[18px]"
                     />
-                    <span className="text-xs sm:text-sm md:text-base text-gray-300 font-medium truncate group-hover/skill:text-white transition-colors duration-300 leading-tight\">
-                      {skill.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
+                  ) : (
+                    <skill.icon className="h-4 w-4 text-[#c3f56b] sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
+                  )}
+                  <span className="text-xs font-medium text-[#b8bdb3] sm:text-[0.82rem]">
+                    {skill.name}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
-        </Tilt>
+        </article>
       ))}
     </div>
   </section>

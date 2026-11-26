@@ -32,6 +32,7 @@ import netlifyLogo from "./assets/tech_logo/netlify.png";
 import vercelLogo from "./assets/tech_logo/vercel.png";
 import postgreLogo from "./assets/tech_logo/postgre.png";
 import csharpLogo from "./assets/tech_logo/csharp.png";
+import { SiLaravel, SiPhp, SiWordpress } from "react-icons/si";
 
 // Education Section Logo's
 import sdsuvLogo from "./assets/education_logo/sdsuv.jpg";
@@ -71,6 +72,8 @@ export const SkillsInfo = [
       { name: "MongoDB", logo: mongodbLogo },
       { name: "Firebase", logo: firebaseLogo },
       { name: "PostgreSQL", logo: postgreLogo },
+      { name: "Laravel", icon: SiLaravel },
+      { name: "WordPress", icon: SiWordpress },
     ],
   },
   {
@@ -80,6 +83,7 @@ export const SkillsInfo = [
       { name: "C++", logo: cppLogo },
       { name: "Python", logo: pythonLogo },
       { name: "JavaScript", logo: javascriptLogo },
+      { name: "PHP", icon: SiPhp },
     ],
   },
   {
@@ -94,6 +98,34 @@ export const SkillsInfo = [
       { name: "Netlify", logo: netlifyLogo },
       { name: "Figma", logo: figmaLogo },
     ],
+  },
+];
+
+export const experiences = [
+  {
+    id: 0,
+    role: "Full Stack Developer Intern",
+    company: "ETechDreams Solution",
+    date: "Aug 2026 - Nov 2026",
+    location: "India",
+    desc: [
+      "Collaborated with a team to deliver four full-stack projects, engineering three MERN applications with responsive UIs, REST APIs, and database integration.",
+      "Developed a server-rendered web application using Laravel Blade, expanding full-stack versatility across JavaScript and PHP ecosystems.",
+      "Worked with senior developers to build scalable features, resolve bugs, improve performance, and deliver projects on schedule.",
+    ],
+    skills: ["MongoDB", "Express.js", "React.js", "Node.js", "Laravel Blade", "PHP", "REST APIs"],
+  },
+  {
+    id: 1,
+    role: "Full Stack Developer Intern",
+    company: "Novanectar Services Private Limited",
+    date: "Jan 2026 - Apr 2026",
+    location: "Uttarakhand, India",
+    desc: [
+      "Developed and deployed three full-stack MERN applications with responsive frontends, secure authentication, REST APIs, and MongoDB integration.",
+      "Built practical experience with React.js, Node.js, Express.js, MongoDB, Git, and API integration through real-world development tasks.",
+    ],
+    skills: ["MongoDB", "Express.js", "React.js", "Node.js", "Git", "REST APIs"],
   },
 ];
 
